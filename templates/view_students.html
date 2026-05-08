@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students | Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-layout">
+
+<!-- SIDEBAR -->
+<div class="admin-sidebar">
+    <h2>EDUNET</h2>
+    <a href="/home">🏠 Home</a>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/view_students" class="active">Students</a>
+    <a href="/view_feedback">Feedback</a>
+    <a href="/view_skill_results">Skill Results</a>
+
+    <div class="sidebar-footer">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="admin-main">
+
+    <h1>Students</h1>
+    <p class="subtitle">List of registered students</p>
+
+    <div class="table-box">
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+
+            {% for s in students %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

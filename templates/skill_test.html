@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Test | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="exam-body">
+
+<!-- Header -->
+<div class="exam-header">
+    <h2>EDUNET Skill Test</h2>
+    <span id="timer">⏱️ 30:00</span>
+</div>
+
+
+<div class="exam-wrapper">
+
+    <!-- Left panel -->
+   <div class="exam-sidebar">
+    <h4>Questions</h4>
+    <div class="q-list">
+        {% for q in questions %}
+            <span class="q-num" data-q="{{ loop.index0 }}">
+                {{ loop.index }}
+            </span>
+        {% endfor %}
+    </div>
+</div>
+
+    <!-- Main area -->
+    <div class="exam-main">
+        <form method="post" action="/submit_test">
+
+            {% for q in questions %}
+            {% set qi = loop.index0 %}
+
+            <div class="exam-question">
+                <p class="q-title">
+                    Q{{ loop.index }}. {{ q.q }}
+                </p>
+
+                {% for opt in q["options"] %}
+                <label class="exam-option">
+                    <input type="radio" name="q{{ qi }}" value="{{ opt }}" data-q="{{qi}}">
+                    <span>{{ opt }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            {% endfor %}
+
+            <button class="exam-submit">Submit Test</button>
+        </form>
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const radios = document.querySelectorAll("input[type='radio']");
+    const qNumbers = document.querySelectorAll(".q-num");
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", function () {
+
+            const qIndex = this.getAttribute("data-q");
+
+            // find matching question number
+            qNumbers.forEach(num => {
+                if (num.getAttribute("data-q") === qIndex) {
+                    num.classList.add("answered");
+                }
+            });
+
+        });
+    });
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ===== TIMER SETTINGS =====
+    let totalTime = 30 * 60; // 30 minutes in seconds
+    const timerEl = document.getElementById("timer");
+    const form = document.querySelector("form");
+
+    function updateTimer() {
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+
+        timerEl.textContent =
+            "⏱️ " +
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+
+        // last 1 minute warning
+        if (totalTime <= 60) {
+            timerEl.style.color = "#ef4444"; // red
+        }
+
+        // auto submit
+        if (totalTime <= 0) {
+            alert("Time is up! Test will be submitted automatically.");
+            form.submit();
+        }
+
+        totalTime--;
+    }
+
+    // start timer
+    setInterval(updateTimer, 1000);
+
+});
+</script>
+
+</body>
+</html>

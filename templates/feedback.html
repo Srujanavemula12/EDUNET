@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2 style="text-align:center;">Student Feedback</h2>
+<p style="text-align:center; color:#555;">
+    Help us improve by sharing your experience
+</p>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="success-msg">{{ messages[0] }}</div>
+  {% endif %}
+{% endwith %}
+
+<form method="post" class="card" style="max-width:400px; margin:20px auto;">
+
+    <label><b>Overall Rating</b></label><br><br>
+    <div class="rating">
+        <input type="radio" name="rating" value="5" required> ⭐⭐⭐⭐⭐<br>
+        <input type="radio" name="rating" value="4"> ⭐⭐⭐⭐<br>
+        <input type="radio" name="rating" value="3"> ⭐⭐⭐<br>
+        <input type="radio" name="rating" value="2"> ⭐⭐<br>
+        <input type="radio" name="rating" value="1"> ⭐
+    </div>
+
+    <br>
+
+    <label><b>Your Comments</b></label>
+    <textarea name="comments" rows="4" placeholder="Write your feedback here..." required></textarea>
+
+    <button type="submit" style="margin-top:10px;">Submit Feedback</button>
+</form>
+
+<div style="text-align:center;">
+    <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

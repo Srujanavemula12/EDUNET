@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-layout">
+
+<!-- SIDEBAR -->
+<div class="admin-sidebar">
+    <h2>EDUNET</h2>
+
+    <a href="/admin_dashboard" class="active">Dashboard</a>
+    <a href="/view_students">Students</a>
+    <a href="/view_feedback">Feedback</a>
+   <a href="/view_skill_results">Skill Results</a>
+    <a href="/home">🏠 Home</a>
+
+
+    <div class="sidebar-footer">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="admin-main">
+<div style="text-align:right; margin-bottom:15px;">
+    <a href="/home" class="home-btn">🏠 Home</a>
+</div>
+
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Overview & management</p>
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <h3>👨‍🎓 Students</h3>
+            <p>Manage registered students</p>
+            <a href="/view_students">View Students</a>
+        </div>
+
+        <div class="stat-card">
+            <h3>📝 Feedback</h3>
+            <p>Review student feedback</p>
+            <a href="/view_feedback">View Feedback</a>
+        </div>
+
+        <div class="stat-card">
+            <h3>📊 Skill Tests</h3>
+            <p>Analyze performance</p>
+            <a href="/view_students">View Results</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

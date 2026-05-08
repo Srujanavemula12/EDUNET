@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-bg">
+
+<div class="admin-wrapper">
+
+    <div class="admin-card">
+        <h1>EDUNET</h1>
+        <p class="admin-sub">Administrator Access</p>
+
+        <form method="post">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="admin@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="/home" class="back-link">← Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

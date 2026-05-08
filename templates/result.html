@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<head>
+    <title>Skill Test Result | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-bg">
+
+<div class="result-card">
+
+    <h2>📊 Skill Test Result</h2>
+
+    <div class="score-box">
+        <p><b>Score:</b> {{ score }} / {{ total }}</p>
+        <p><b>Percentage:</b> {{ "%.2f"|format(percentage) }}%</p>
+    </div>
+    <div class="chart-box">
+    <canvas id="performanceChart"></canvas>
+</div>
+
+    {% if level == "good" %}
+        <div class="result good">
+            ✅ <b>Performance:</b> Good Job!
+            <p>You are ready for advanced projects & interviews.</p>
+        </div>
+
+        <a href="/interview_prep" class="action-btn green">
+            View Interview Preparation
+        </a>
+
+    {% else %}
+        <div class="result improve">
+            ⚠️ <b>Performance:</b> Needs Improvement
+            <p>Strengthen your fundamentals with courses & projects.</p>
+        </div>
+
+        <a href="/recommendations" class="action-btn blue">
+            View Courses & Projects
+        </a>
+    {% endif %}
+
+    <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

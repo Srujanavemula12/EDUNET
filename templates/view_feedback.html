@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback | Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-layout">
+
+<!-- SIDEBAR -->
+<div class="admin-sidebar">
+    <h2>EDUNET</h2>
+    <a href="/home">🏠 Home</a>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/view_students">Students</a>
+    <a href="/view_feedback" class="active">Feedback</a>
+    <a href="/view_skill_results">Skill Results</a>
+
+    <div class="sidebar-footer">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="admin-main">
+
+    <h1>Student Feedback</h1>
+    <p class="subtitle">Feedback submitted by students</p>
+
+    <div class="table-box">
+        <table class="admin-table">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Rating</th>
+                <th>Comments</th>
+            </tr>
+
+            {% for f in feedbacks %}
+            <tr>
+                <td>{{ f[0] }}</td>
+                <td>{{ f[1] }}</td>
+                <td>{{ f[2] }}</td>
+                <td>{{ f[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

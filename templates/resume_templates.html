@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Templates | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="resume-bg">
+
+<h1 class="resume-title">Choose Your Resume Template</h1>
+<p class="resume-subtitle">
+    Select a professional template and download it instantly.
+</p>
+
+<div class="resume-grid">
+
+    <!-- Template 1 -->
+    <div class="resume-card premium">
+        <img src="{{ url_for('static', filename='resume_templates/resume1.webp') }}">
+        <div class="overlay">
+            <h3>Fresher Resume</h3>
+            
+            <a href="{{ url_for('static', filename='resume_templates/resume1.webp') }}"
+               download class="overlay-btn fill">Download</a>
+        </div>
+    </div>
+
+    <!-- Template 2 -->
+    <div class="resume-card premium">
+        <img src="{{ url_for('static', filename='resume_templates/resume2.jpeg') }}">
+        <div class="overlay">
+            <h3>Technical Resume</h3>
+            
+            <a href="{{ url_for('static', filename='resume_templates/resume2.jpeg') }}"
+               download class="overlay-btn fill">Download</a>
+        </div>
+    </div>
+
+    <!-- Template 3 -->
+    <div class="resume-card premium">
+        <img src="{{ url_for('static', filename='resume_templates/resume3.jpeg') }}">
+        <div class="overlay">
+            <h3>Internship Resume</h3>
+            
+            <a href="{{ url_for('static', filename='resume_templates/resume3.') }}"
+               download class="overlay-btn fill">Download</a>
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-bottom:40px;">
+    <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body>
+<a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+
+<div class="profile-wrapper">
+
+    <h2>Student Profile</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="success-msg">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- VIEW MODE -->
+    {% if data %}
+    <div id="viewBox">
+        <p><b>Roll No:</b> {{ data[0] }}</p>
+        <p><b>Course:</b> {{ data[1] }}</p>
+        <p><b>Branch:</b> {{ data[2] }}</p>
+        <p><b>CGPA:</b> {{ data[3] }}</p>
+        <p><b>Skills:</b> {{ data[4] }}</p>
+
+        <button onclick="enableEdit()">Edit Profile</button>
+    </div>
+    {% endif %}
+
+    <!-- EDIT MODE -->
+    <form method="post" id="editBox" {% if data %}style="display:none"{% endif %}>
+        <input name="roll_no" placeholder="Roll Number" value="{{ data[0] if data else '' }}">
+        <input name="course" placeholder="Course" value="{{ data[1] if data else '' }}">
+        <input name="branch" placeholder="Branch" value="{{ data[2] if data else '' }}">
+        <input name="cgpa" placeholder="CGPA" value="{{ data[3] if data else '' }}">
+        <textarea name="skills" placeholder="Technical Skills">{{ data[4] if data else '' }}</textarea>
+
+        <button type="submit">Save Profile</button>
+        <button type="button" onclick="cancelEdit()">Cancel</button>
+    </form>
+
+</div>
+
+<script>
+function enableEdit() {
+    document.getElementById("viewBox").style.display = "none";
+    document.getElementById("editBox").style.display = "block";
+}
+function cancelEdit() {
+    document.getElementById("editBox").style.display = "none";
+    document.getElementById("viewBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>

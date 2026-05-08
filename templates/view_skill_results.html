@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Test Results | Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-layout">
+
+<!-- SIDEBAR (same style) -->
+<div class="admin-sidebar">
+    <h2>EDUNET</h2>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/view_students">Students</a>
+    <a href="/view_feedback">Feedback</a>
+    <a href="/view_skill_results" class="active">Skill Results</a>
+
+    <div class="sidebar-footer">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="admin-main">
+
+    <h1>Skill Test Results</h1>
+    <p class="subtitle">All student test attempts</p>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Level</th>
+                <th>Date</th>
+            </tr>
+
+            {% for r in results %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }} / {{ r[3] }}</td>
+                <td>{{ "%.2f"|format(r[4]) }}%</td>
+                <td>{{ r[5] }}</td>
+                <td>{{ r[6] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

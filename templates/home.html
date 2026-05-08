@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EDUNET | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+    <div class="nav-left">
+        <div class="logo">
+            <span class="logo-icon">⚡</span> EDUNET
+        </div>
+    </div>
+
+     <div class="nav-right">
+        <a href="/login" class="nav-link">Student Login</a>
+        <a href="/admin_login" class="btn-primary">Admin Login</a>
+    </div>
+
+    
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="badge">✨ AI-Powered Career Guidance</div>
+
+        <h1>
+            Bridge the Gap Between <br>
+            <span>Learning</span> and <span class="gradient-text">Career</span>
+        </h1>
+
+        <p>
+            Analyze your skills, identify gaps, and get personalized guidance  
+            for career growth — from skill tests to resume building.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/login" class="btn-gradient">Start Your Journey →</a>
+            <a href="/skill_test" class="btn-outline">Take Skill Test</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    © 2025 EDUNET | Student Skill Development Platform
+</footer>
+
+</body>
+</html>

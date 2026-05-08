@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard | EDUNET</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="theme-bg">
+
+<div class="sidebar-glass">
+    <h2 class="brand">EDUNET</h2>
+
+    <nav>
+        <a href="/profile">👤 Profile</a>
+        <a href="/skill_test">📝 Skill Test</a>
+        <a href="/recommendations">📚 Recommendations</a>
+        <a href="/interview_prep">💼 Interview Prep</a>
+        <a href="/resume">📄 Resume</a>
+        <a href="/linkedin">🔗 LinkedIn Tips</a>
+        <a href="/feedback">⭐ Feedback</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+    </nav>
+</div>
+
+<div class="content-area">
+
+    <h1>Welcome 👋</h1>
+    <p class="tagline">
+        Learn smarter, prepare better, and build your career with EDUNET.
+    </p>
+
+    <div class="cards-grid">
+
+        <div class="ui-card">
+            <h3>📌 Profile Status</h3>
+            <p>Complete your profile to unlock personalized guidance.</p>
+            <a href="/profile">Go to Profile →</a>
+        </div>
+
+        <div class="ui-card">
+            <h3>🧠 Skill Test</h3>
+            <p>Analyze your technical strength with smart assessment.</p>
+            <a href="/skill_test">Start Test →</a>
+        </div>
+
+        <div class="ui-card">
+            <h3>🚀 Learning & Career</h3>
+            <p>Projects, courses & interview recommendations.</p>
+            <a href="/recommendations">Explore →</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
